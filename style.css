@@ -1,0 +1,297 @@
+/* VARIÁVEIS CSS - Cores e configurações globais da Netflix */
+:root {
+    --netflix-black: #141414; /* Preto profundo do fundo */
+    --netflix-dark-gray: #221f1f; /* Cinza escuro para elementos */
+    --netflix-light-gray: #808080; /* Cinza claro para texto secundário */
+    --netflix-white: #ffffff; /* Branco para texto principal */
+    --transition: all 0.3s ease-in-out; /* Transição suave para efeitos */
+}
+
+/* LIGHT MODE - Variáveis para modo claro */
+.light-mode {
+    --netflix-black: #ffffff; /* Fundo branco */
+    --netflix-dark-gray: #f0f0f0; /* Cinza claro para elementos */
+    --netflix-light-gray: #333333; /* Cinza escuro para texto secundário */
+    --netflix-white: #000000; /* Texto preto */
+}
+
+/* RESET CSS - Remove margens e paddings padrão de todos os elementos */
+* {
+    margin: 0; /* Remove margem externa */
+    padding: 0; /* Remove preenchimento interno */
+    box-sizing: border-box; /* Inclui padding e border na largura/altura total */
+}
+
+/* ESTILOS GLOBAIS - Define aparência base da página */
+html, body {
+    width: 100%; /* Largura total da tela */
+    height: 100%; /* Altura total da tela */
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif; /* Fonte moderna */
+    background-color: var(--netflix-black); /* Fundo preto Netflix */
+    color: var(--netflix-white); /* Texto branco */
+}
+
+/* CENTRALIZAÇÃO PRINCIPAL - Mantém conteúdo sempre no centro */
+body {
+    display: flex; /* Ativa flexbox para centralização */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+}
+
+/* CONTAINER PRINCIPAL - Área principal da página */
+main {
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    display: flex; /* Flexbox para centralizar conteúdo interno */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+}
+
+/* SEÇÃO DE SELEÇÃO DE PERFIL - Container da tela de perfis */
+.profile-selector {
+    text-align: center; /* Centraliza texto horizontalmente */
+    width: 100%; /* Largura total disponível */
+    padding: 40px 20px; /* Espaçamento interno (top/bottom: 40px, left/right: 20px) */
+}
+
+/* TÍTULO PRINCIPAL - "Quem está assistindo?" */
+.profile-selector h1 {
+    font-size: 3.5rem; /* Tamanho grande da fonte */
+    font-weight: 700; /* Peso da fonte (negrito) */
+    margin-bottom: 40px; /* Espaço abaixo do título */
+    letter-spacing: 2px; /* Espaçamento entre letras */
+    color: var(--netflix-white); /* Cor branca */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Sombra no texto */
+}
+
+/* LISTA DE PERFIS - Container flexível para os perfis */
+.profiles {
+    display: flex; /* Layout flexível */
+    flex-wrap: wrap; /* Permite quebra de linha em telas pequenas */
+    justify-content: center; /* Centraliza itens horizontalmente */
+    align-items: center; /* Centraliza itens verticalmente */
+    align-content: center; /* Centraliza as linhas em quebra de linha */
+    gap: 40px; /* Espaço entre perfis */
+    max-width: 900px; /* Largura máxima da lista */
+    min-height: auto; /* Ajusta altura ao conteúdo */
+    margin: 0 auto; /* Centraliza horizontalmente com margem automática */
+    list-style: none; /* Remove marcadores da lista */
+}
+
+/* ITEM DE PERFIL - Cada perfil individual */
+.profile {
+    cursor: pointer; /* Cursor de mão ao passar o mouse */
+    perspective: 1000px; /* Cria profundidade 3D para efeitos */
+    animation: fadeInUp 0.8s ease-out both; /* Animação de entrada para cada perfil */
+}
+
+
+/* FIGURE DO PERFIL - Container da imagem e legenda */
+.profile figure {
+    position: relative; /* Posicionamento relativo para elementos filhos */
+    margin: 0; /* Remove margem */
+    overflow: hidden; /* Esconde conteúdo que ultrapassa */
+    border-radius: 8px; /* Bordas arredondadas */
+    transition: var(--transition); /* Transição suave */
+}
+
+/* IMAGEM DO PERFIL - Avatar do usuário */
+.profile img {
+    width: 180px; /* Largura fixa */
+    height: 180px; /* Altura fixa */
+    object-fit: cover; /* Corta imagem para caber sem distorcer */
+    display: block; /* Remove espaço extra abaixo da imagem */
+    transition: var(--transition); /* Transição suave */
+    border: 3px solid transparent; /* Borda transparente inicial */
+}
+
+/* REMOVE SUBLINHADO DE LINKS DE PERFIL */
+.profile a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* LEGENDA DO PERFIL - Nome abaixo da imagem */
+.profile figcaption {
+    font-size: 1.2rem; /* Tamanho da fonte */
+    font-weight: 500; /* Peso médio da fonte */
+    margin-top: 15px; /* Espaço acima da legenda */
+    color: var(--netflix-light-gray); /* Cor cinza clara */
+    transition: var(--transition); /* Transição suave */
+    text-decoration: none;
+}
+
+/* PAINEL DE GERENCIAR PERFIS */
+#manage-profiles-panel {
+    max-width: 600px;
+    margin: 24px auto 0;
+    padding: 20px;
+    background: rgba(30, 30, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    display: none;
+}
+
+#manage-profiles-panel.show {
+    display: block;
+}
+
+#manage-profiles-panel h2 {
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+}
+
+#manage-profiles-panel .profiles-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+#manage-profiles-panel .profiles-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#manage-profiles-panel .profiles-list li:last-child {
+    border-bottom: 0;
+}
+
+#manage-profiles-panel button {
+    background: #e50914;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#manage-profiles-panel .manage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#manage-profiles-panel .manage-header button {
+    background: transparent;
+    color: #fff;
+    font-size: 1.15rem;
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 4px 8px;
+}
+
+#manage-profiles-panel .no-profiles {
+    color: var(--netflix-light-gray);
+    font-size: 0.95rem;
+}
+
+
+/* EFEITOS DE HOVER - Animações ao passar o mouse */
+.profile:hover figure {
+    transform: scale(1.05); /* Aumenta ligeiramente o tamanho */
+}
+
+.profile:hover img {
+    border-color: var(--netflix-red); /* Borda vermelha no hover */
+    filter: brightness(1.1); /* Aumenta brilho da imagem */
+}
+
+.profile:hover figcaption {
+    color: var(--netflix-red); /* Texto vermelho no hover */
+    transform: translateY(-5px); /* Move texto para cima */
+}
+
+/* RESPONSIVIDADE - Ajustes para tablets */
+@media (max-width: 768px) {
+    .profile-selector h1 {
+        font-size: 2.5rem; /* Título menor em tablets */
+        margin-bottom: 40px; /* Menos espaço abaixo */
+    }
+
+    .profiles {
+        gap: 30px; /* Menos espaço entre perfis */
+    }
+
+    .profile img {
+        width: 150px; /* Imagens menores */
+        height: 150px;
+    }
+
+    .profile figcaption {
+        font-size: 1rem; /* Texto menor */
+    }
+}
+
+/* BOTÃO DE TOGGLE DE TEMA */
+#theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--netflix-white);
+    transition: var(--transition);
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* RESPONSIVIDADE - Ajustes para celulares */
+@media (max-width: 480px) {
+    .profile-selector h1 {
+        font-size: 1.8rem; /* Título ainda menor */
+        margin-bottom: 30px; /* Menos espaço */
+    }
+
+    .profiles {
+        gap: 20px; /* Espaço reduzido entre perfis */
+    }
+
+    .profile img {
+        width: 120px; /* Imagens pequenas */
+        height: 120px;
+    }
+
+    .profile figcaption {
+        font-size: 0.9rem; /* Texto pequeno */
+    }
+}
+
+/* ANIMAÇÕES DE ENTRADA - Efeitos de aparecimento */
+@keyframes fadeInUp {
+    from {
+        opacity: 0; /* Começa invisível */
+        transform: translateY(30px); /* Deslocado para baixo */
+    }
+    to {
+        opacity: 1; /* Fica visível */
+        transform: translateY(0); /* Posição normal */
+    }
+}
+
+/* APLICAÇÃO DAS ANIMAÇÕES */
+.profile-selector h1 {
+    animation: fadeInUp 0.8s ease-out; /* Animação suave no título */
+}
+
+.profile {
+    animation: fadeInUp 0.8s ease-out backwards; /* Animação nos perfis */
+}
+
+.profile:nth-child(1) {
+    animation-delay: 0.2s; /* Primeiro perfil aparece com atraso */
+}
+
+.profile:nth-child(2) {
+    animation-delay: 0.4s; /* Segundo perfil aparece com mais atraso */
+}
+
+.profile:nth-child(3) {
+    animation-delay: 0.6s; /* Terceiro perfil */
+}
+
+.profile:nth-child(4) {
+    animation-delay: 0.8s; /* Quarto perfil */
+}
